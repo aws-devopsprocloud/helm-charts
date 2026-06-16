@@ -6,7 +6,7 @@ metadata:
     app: nginx-helm 
     demo: helm 
 spec: 
-  replicas: 2 
+  replicas: {{ .Values.deployment.replicas }}
   selector:
     matchLabels: # replicaset labels 
       app: nginx-helm  
@@ -21,7 +21,7 @@ spec:
     spec: 
       containers:
       - name: nginx # container name 
-        image: nginx 
+        image: "nginx:{{ .Values.deployment.image }}"
         ports: 
         - containerPort: 80 
 --- 
